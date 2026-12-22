@@ -307,19 +307,6 @@ def main(page: ft.Page):
                     ft.Text(n.title, size=16, weight=ft.FontWeight.BOLD),
                     ft.Text(n.body, size=13, color="#C8D6CC"),
                 ], spacing=6)))
-
-        elif tab_idx == 4:
-            body.controls.append(ft.Row([
-                ft.Icon(ft.Icons.AUTO_AWESOME, color=MINT, size=22),
-                ft.Text("AI Coach", size=22, weight=ft.FontWeight.BOLD, expand=True),
-                ft.IconButton(ft.Icons.MORE_HORIZ, icon_color="#E4EDE7", on_click=open_chat_menu),
-            ]))
-            for msg in st.chat:
-                is_u = msg.role == "user"
-                body.controls.append(ft.Row([ft.Container(padding=12, border_radius=16, bgcolor="#22352A" if is_u else CARD, border=ft.Border.all(1, BORDER), width=310, content=ft.Column([ft.Text(msg.text, size=13), ft.Text(msg.time, size=10, color=MUTED)], spacing=4))], alignment=ft.MainAxisAlignment.END if is_u else ft.MainAxisAlignment.START))
-            body.controls.append(ft.Row([ft.TextButton(s, on_click=lambda e, q=s: send_text(q)) for s in SUGGESTIONS[:2]], wrap=True))
-            inp = ft.TextField(hint_text="Напишите AI Coach...", expand=True, border_radius=14, bgcolor=CARD, on_submit=lambda e: send_text(e.control.value))
-            body.controls.append(ft.Row([inp, ft.IconButton(ft.Icons.SEND, icon_color=MINT, on_click=lambda _: send_text(inp.value))]))
         page.update()
 
     def set_tf(i: int):
@@ -333,17 +320,6 @@ def main(page: ft.Page):
     def switch_tab(i: int):
         nonlocal tab_idx
         tab_idx = i; page.navigation_bar.selected_index = i; render()
-
-    def send_text(raw: str):
-        txt = (raw or "").strip()
-        if not txt: return
-        st.chat.append(ChatMessage("user", txt, datetime.now().strftime("%H:%M")))
-        st.save(); render()
-        def worker():
-            ans = ask_coach(st, st.chat)
-            st.chat.append(ChatMessage("coach", ans, datetime.now().strftime("%H:%M")))
-            st.save(); render()
-        threading.Thread(target=worker, daemon=True).start()
 
     def show_dlg(title: str, controls: list, on_save=None):
         acts = [ft.TextButton("Закрыть", on_click=lambda _: page.pop_dialog())]
@@ -368,10 +344,6 @@ def main(page: ft.Page):
             ft.Text(f"Общий индекс прогресса: {m['overall']}%", weight=ft.FontWeight.BOLD, color=MINT),
             rb
         ])
-
-    def open_chat_menu(_):
-        cb = ft.Button("Очистить историю переписки", bgcolor="#5C2626", color="#FFFFFF", on_click=lambda _: (setattr(st, "chat", [ChatMessage("coach", "История очищена. Чем помочь?", datetime.now().strftime("%H:%M"))]), st.save(), page.pop_dialog(), render()))
-        show_dlg("Настройки AI Coach", [ft.Text("Ассистент учитывает ваши задачи, цели и привычки.", size=13, color=MUTED), cb])
 
     def open_task_dlg(_):
         tf = ft.TextField(label="Название задачи")
