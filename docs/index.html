@@ -1,131 +1,130 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="ru">
 <head>
-  <base href="/">
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Ascent Productivity &amp; AI Coach">
-
-  <!-- Unconditional, and not part of the splash block below: this tag used to
-       arrive only because flutter_native_splash injected it. Without it a
-       mobile browser lays the page out at a 980px viewport and scales it
-       down, so the whole app renders tiny. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ascent">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <title>ascent</title>
-  <link rel="manifest" href="manifest.json">
-
-  <script>
-    // Reload when WebKit restores the page from the back/forward cache instead
-    // of resuming it. WebKit restores a Flutter app with its frame scheduling
-    // broken: input and script keep running, but scheduled frames never
-    // render, so the app silently freezes at its last painted state.
-    //
-    // In a packaged (Pyodide) app, Python state lives in the page and is lost
-    // on reload - but WebKit's alternative is an app frozen at its last
-    // painted frame, so a fresh start is still strictly better. Gated to
-    // WebKit (every browser on iOS, Safari on macOS) because other engines
-    // restore correctly and get to keep their state.
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted &&
-        navigator.vendor && navigator.vendor.startsWith('Apple')) {
-        window.location.reload();
-      }
-    });
-  </script>
-
-  <script>
-    var flet = {
-      pyodide: true,
-      noCdn: false,
-      webSocketEndpoint: "/ws",
-      entrypointBaseUrl: "/",
-      assetBase: "/",
-      routeUrlStrategy: "path",
-      // Only pinned when bundling. Left null, Flutter resolves CanvasKit from
-      // gstatic and the Noto fallback fonts from Google Fonts, and the build
-      // skips shipping local copies. A host serving its own runtime can assign
-      // these without also claiming a no-CDN build.
-      canvasKitBaseUrl: null,
-      // .mjs is required: python-worker.js is a module worker and loads
-      // the runtime via dynamic `import()`. Pyodide >= 0.29 also refuses
-      // to run in classic workers. Use the local copy that `flet build`
-      // drops into web/pyodide/ when --no-cdn is set; otherwise pull
-      // from jsdelivr so the build artifact can stay slim.
-      pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs",
-      pythonModuleName: "main",
-      webRenderer: "canvaskit",
-      // "assets/fonts/" is the bundled Noto Emoji; null pulls it from Google Fonts.
-      fontFallbackBaseUrl: null,
-      appPackageUrl: "assets/app/app.zip"
-    }
-
-    flet.flutterAppLoaded = new Promise((resolve) => {
-      flet.flutterAppResolve = resolve;
-    });
-
-    flet.flutterAppLoaded.then((flutterApp) => {
-      console.log("Flutter app loaded");
-    });
-  </script>
-
-  <!-- fletAppConfig -->
-
-  <script src="python.js"></script>
-
-  <style id="splash-screen-style">
-    html {
-      height: 100%
-    }
-
-    body {
-      margin: 0;
-      min-height: 100%;
-      background-color: #ffffff;
-      background-size: 100% 100%;
-    }
-
-    .center {
-      margin: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      body {
-        background-color: #121212;
-      }
-    }
-  </style>
-  <script id="splash-screen-script">
-    function removeSplashFromWeb() {
-      document.getElementById("splash")?.remove();
-      document.getElementById("splash-branding")?.remove();
-      document.body.style.background = "transparent";
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASCENT">
+<title>ASCENT</title>
+<style>
+:root{--bg:#0D120F;--card:#151C18;--border:#233029;--mint:#6FD19A;--muted:#93A69A;--text:#E7EFEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
+.wrap{max-width:460px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(90deg,rgba(13,18,15,.92) 45%,rgba(13,18,15,.45)),url("assets/images/hero.jpg") center/cover}
+.ridge{background:linear-gradient(90deg,rgba(13,18,15,.9),rgba(13,18,15,.55)),url("assets/images/ridge.jpg") center/cover}
+.night{background:linear-gradient(180deg,rgba(13,18,15,.45),rgba(13,18,15,.92)),url("assets/images/night.jpg") center/cover}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--mint);text-transform:uppercase}
+h1{font-size:24px;margin:6px 0}h2{font-size:17px;margin:0}p{margin:4px 0;color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid2 .card{margin:0}.big{font-size:22px;font-weight:700;margin-top:4px}
+button{border:none;border-radius:12px;padding:10px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-mint{background:var(--mint);color:#0D120F}.btn-ghost{background:transparent;color:var(--mint);padding:6px 8px}
+.btn-chip{background:var(--card);color:var(--text);border:1px solid var(--border);flex:1}
+.btn-chip.active{background:var(--mint);color:#0D120F;border-color:var(--mint)}
+.bar{height:6px;background:#25302A;border-radius:4px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--mint)}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1E2822}.item:last-child{border:none}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px;font-size:12px}
+.cal div{height:30px;line-height:30px;border-radius:15px}.cal .done{background:var(--mint);color:#0D120F;font-weight:700}.cal .tod{border:1px solid var(--mint)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111714;border-top:1px solid var(--border);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;color:var(--muted);font-size:11px;padding:4px}.nav button.active{color:var(--mint)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:50}
+.modal.open{display:flex}.sheet{background:#151C18;width:100%;max-width:460px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px;border-top:1px solid var(--border)}
+input,textarea,select{width:100%;background:#0E1310;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:12px;margin:6px 0 12px;font-size:14px}
+.msg{padding:11px 14px;border-radius:16px;margin-bottom:8px;max-width:85%;font-size:13px;line-height:1.4}
+.msg.u{background:#22352A;margin-left:auto}.msg.c{background:var(--card);border:1px solid var(--border)}
+</style>
 </head>
-
-<body>
-  <picture id="splash">
-    <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
-    <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
-    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
-
-</html>
+<body><div class="wrap" id="app"></div>
+<div class="nav" id="nav">
+  <button onclick="go(0)" class="active">Главная</button>
+  <button onclick="go(1)">Задачи</button>
+  <button onclick="go(2)">Аналитика</button>
+  <button onclick="go(3)">Заметки</button>
+  <button onclick="go(4)">AI Coach</button>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div><script>
+const KEY="ascent_ios_v1";
+let st=JSON.parse(localStorage.getItem(KEY)||"null")||{tasks:[],goals:[],habits:[],notes:[],days:[],chat:[{r:"c",t:"Привет! Я твой AI Coach. Напиши, какие задачи или цели поставим на старт."}]};
+let tab=0,tf=0;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const mark=()=>{const d=new Date().toISOString().slice(0,10);if(!st.days.includes(d))st.days.push(d);};
+const metrics=()=>{
+  const tp=st.tasks.length?Math.round(100*st.tasks.filter(x=>x.d).length/st.tasks.length):0;
+  const hp=st.habits.length?Math.round(100*st.habits.filter(x=>x.d).length/st.habits.length):0;
+  const gp=st.goals.length?Math.round(st.goals.reduce((a,g)=>a+(g.s.length?100*g.s.filter(x=>x.d).length/g.s.length:0),0)/st.goals.length):0;
+  const dp=Math.min(100,st.days.length*14);
+  const v=[tp,hp,gp,dp].filter(x=>x>0);
+  return{o:v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,tp,hp,gp,dp};
+};
+function go(i){tab=i;document.querySelectorAll("#nav button").forEach((b,idx)=>b.classList.toggle("active",idx===i));render();}
+function openM(h){document.getElementById("sheet").innerHTML=h;document.getElementById("modal").classList.add("open");}
+function closeM(){document.getElementById("modal").classList.remove("open");}
+function render(){
+  const el=document.getElementById("app"),m=metrics(),todayStr=new Date().toISOString().slice(0,10);
+  if(tab===0){
+    const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,daysIn=new Date(y,mo+1,0).getDate();
+    let cal=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(d=>`<div style="color:var(--muted)">${d}</div>`).join("");
+    for(let i=0;i<first;i++)cal+="<div></div>";
+    for(let d=1;d<=daysIn;d++){const iso=`${y}-${String(mo+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;cal+=`<div class="${st.days.includes(iso)?"done":(iso===todayStr?"tod":"")}">${d}</div>`;}
+    const tt=st.tasks.filter(x=>x.day!=="tomorrow");
+    el.innerHTML=`
+      <div class="row" style="margin-bottom:10px"><h2 style="flex:1;letter-spacing:2px">▲ ASCENT</h2><button class="btn-ghost" onclick="openProfile()">Профиль</button></div>
+      <div class="card hero"><div class="eyebrow">ТВОЙ ПУТЬ К ВЕРШИНЕ</div><h1>Превзойди себя.</h1><p>Каждый день — шаг ближе к своей цели.</p></div>
+      <div class="grid2">
+        <div class="card"><p>Задач на сегодня</p><div class="big">${tt.filter(x=>x.d).length}/${tt.length}</div></div>
+        <div class="card"><p>Активные цели</p><div class="big">${st.goals.length}</div></div>
+        <div class="card"><p>Активных дней</p><div class="big">${st.days.length}</div></div>
+        <div class="card"><p>Общий прогресс</p><div class="big" style="color:var(--mint)">${m.o}%</div></div>
+      </div>
+      <div class="card"><div class="row"><h2>Календарь</h2></div><div class="cal">${cal}</div></div>
+      <div class="card"><div class="row"><h2 style="flex:1">Мои цели</h2><button class="btn-ghost" onclick="dlgGoal()">+ Цель</button></div>
+        ${st.goals.length?st.goals.map((g,gi)=>{const gp=g.s.length?Math.round(100*g.s.filter(x=>x.d).length/g.s.length):0;return`<div style="margin-top:10px"><div class="row"><b style="flex:1">${g.t}</b><span style="color:var(--mint)">${gp}%</span><button class="btn-ghost" onclick="st.goals.splice(${gi},1);save();render()">✕</button></div><div class="bar"><div style="width:${gp}%"></div></div>${g.s.map((s,si)=>`<label class="item"><input type="checkbox" ${s.d?"checked":""} onchange="st.goals[${gi}].s[${si}].d=this.checked;mark();save();render()"><span>${s.t}</span></label>`).join("")}</div>`;}).join(""):"<p>Целей пока нет. Нажмите «+ Цель».</p>"}
+      </div>
+      <div class="card"><div class="row"><h2 style="flex:1">Привычки</h2><button class="btn-ghost" onclick="dlgHabit()">+ Привычка</button></div>
+        ${st.habits.length?st.habits.map((h,hi)=>`<div class="item"><input type="checkbox" ${h.d?"checked":""} onchange="st.habits[${hi}].d=this.checked;st.habits[${hi}].s=Math.max(0,st.habits[${hi}].s+(this.checked?1:-1));mark();save();render()"><span style="flex:1">${h.t} (${h.s} дн.)</span><button class="btn-ghost" onclick="st.habits.splice(${hi},1);save();render()">✕</button></div>`).join(""):"<p>Привычек пока нет.</p>"}
+      </div>
+      <div class="card ridge" onclick="go(4)"><div class="eyebrow">ASCENT AI COACH</div><p style="color:#E4EDE7">Твой следующий шаг начинается здесь →</p></div>`;
+  }else if(tab===1){
+    const shown=st.tasks.filter(t=>tf===0||(tf===1&&t.day!=="tomorrow")||(tf===2&&t.d));
+    el.innerHTML=`
+      <div class="row" style="margin-bottom:10px"><h1 style="flex:1">Задачи</h1><button class="btn-mint" onclick="dlgTask()">+ Задача</button></div>
+      <div class="row" style="margin-bottom:12px">${["Все","Сегодня","Выполнено"].map((l,i)=>`<button class="btn-chip ${tf===i?"active":""}" onclick="tf=${i};render()">${l}</button>`).join("")}</div>
+      ${shown.length?`<div class="card">${shown.map(t=>{const idx=st.tasks.indexOf(t);return`<div class="item"><input type="checkbox" ${t.d?"checked":""} onchange="st.tasks[${idx}].d=this.checked;mark();save();render()"><div style="flex:1"><b>${t.t}</b><p>${t.time||"Сегодня"}</p></div><button class="btn-ghost" onclick="st.tasks.splice(${idx},1);save();render()">✕</button></div>`;}).join("")}</div>`:`<div class="card"><p>Задач в этом списке пока нет.</p></div>`}`;
+  }else if(tab===2){
+    el.innerHTML=`
+      <h1>Аналитика</h1>
+      <div class="card"><div class="eyebrow">ОБЩИЙ ИНДЕКС</div><div class="big" style="color:var(--mint);font-size:32px">${m.o}%</div><div class="bar"><div style="width:${m.o}%"></div></div>
+      ${[["Дисциплина",m.dp],["Продуктивность",m.tp],["Привычки",m.hp],["Цели",m.gp]].map(([n,v])=>`<div class="row" style="margin-top:10px"><span style="flex:1">${n}</span><b>${v}%</b></div><div class="bar"><div style="width:${v}%"></div></div>`).join("")}</div>
+      <div class="card night"><div class="eyebrow">ИНСАЙТ</div><p style="color:#E4EDE7">${m.o===0?"Выполните первую задачу или отметьте привычку, чтобы запустить расчёт прогресса.":"Отличный темп! Продолжайте закрывать шаги каждый день."}</p></div>`;
+  }else if(tab===3){
+    el.innerHTML=`
+      <div class="row" style="margin-bottom:10px"><h1 style="flex:1">Заметки</h1><button class="btn-mint" onclick="dlgNote()">+ Заметка</button></div>
+      ${st.notes.length?st.notes.map((n,i)=>`<div class="card"><div class="row"><span class="eyebrow" style="flex:1">${n.tag} · ${n.dt}</span><button class="btn-ghost" onclick="st.notes.splice(${i},1);save();render()">✕</button></div><h2>${n.t}</h2><p style="color:#D5E0D9">${n.b}</p></div>`).join(""):"<div class='card'><p>Заметок пока нет.</p></div>"}`;
+  }else if(tab===4){
+    el.innerHTML=`
+      <div class="row" style="margin-bottom:10px"><h1 style="flex:1">AI Coach</h1><button class="btn-ghost" onclick="st.chat=[{r:'c',t:'Чат очищен. Чем помочь?'}];save();render()">Очистить</button></div>
+      <div id="msgs">${st.chat.map(x=>`<div class="msg ${x.r}">${x.t}</div>`).join("")}</div>
+      <div class="row"><input id="cin" placeholder="Напишите AI Coach..." style="margin:0"><button class="btn-mint" onclick="sendAI()">➤</button></div>`;
+  }
+}
+function openProfile(){openM(`<h2>Профиль</h2><p>Задач: ${st.tasks.length} · Целей: ${st.goals.length} · Привычек: ${st.habits.length}</p><button style="background:#6E2626;color:#fff;width:100%;margin-top:10px" onclick="localStorage.removeItem(KEY);location.reload()">Сбросить статистику в ноль</button>`);}
+function dlgTask(){openM(`<h2>Новая задача</h2><input id="t1" placeholder="Название"><input id="t2" placeholder="Время (например 10:00)"><select id="t3"><option value="today">Сегодня</option><option value="tomorrow">Завтра</option></select><button class="btn-mint" style="width:100%" onclick="const v=t1.value.trim();if(v){st.tasks.push({t:v,time:t2.value,day:t3.value,d:false});save();closeM();render()}">Сохранить</button>`);}
+function dlgGoal(){openM(`<h2>Новая цель</h2><input id="g1" placeholder="Название цели"><textarea id="g2" rows="3" placeholder="Шаги (каждый с новой строки)"></textarea><button class="btn-mint" style="width:100%" onclick="const v=g1.value.trim();if(v){const s=(g2.value||'Первый шаг').split('\\n').filter(x=>x.trim()).map(x=>({t:x.trim(),d:false}));st.goals.push({t:v,s});save();closeM();render()}">Создать</button>`);}
+function dlgHabit(){openM(`<h2>Новая привычка</h2><input id="h1" placeholder="Название привычки"><button class="btn-mint" style="width:100%" onclick="const v=h1.value.trim();if(v){st.habits.push({t:v,s:0,d:false});save();closeM();render()}">Добавить</button>`);}
+function dlgNote(){openM(`<h2>Новая заметка</h2><input id="n1" placeholder="Заголовок"><select id="n2"><option>Идеи</option><option>Цели</option><option>Личное</option></select><textarea id="n3" rows="3" placeholder="Текст"></textarea><button class="btn-mint" style="width:100%" onclick="const v=n1.value.trim();if(v){st.notes.unshift({t:v,tag:n2.value,b:n3.value,dt:new Date().toLocaleDateString('ru-RU')});save();closeM();render()}">Сохранить</button>`);}
+async function sendAI(){
+  const inp=document.getElementById("cin"),txt=(inp.value||"").trim();if(!txt)return;
+  st.chat.push({r:"u",t:txt},{r:"c",t:"Думаю..."});save();render();
+  try{
+    const ctx=`Задачи: ${st.tasks.map(x=>x.t).join(", ")||"нет"}. Цели: ${st.goals.map(x=>x.t).join(", ")||"нет"}.`;
+    const r=await fetch("https://pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"system",content:"Ты Ascent AI Coach. Отвечай коротко на русском (2-4 предложения). "+ctx},{role:"user",content:txt}]})});
+    const d=await r.json();st.chat[st.chat.length-1].t=d.choices[0].message.content.trim();
+  }catch(e){st.chat[st.chat.length-1].t="Не удалось связаться с сервером. Проверьте интернет.";}
+  save();render();
+}
+render();
+</script></body></html>
