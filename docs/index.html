@@ -122,7 +122,7 @@ async function sendAI(){
   try{
     const ctx="Задачи: "+(st.tasks.map(x=>x.t).join(", ")||"нет")+". Цели: "+(st.goals.map(x=>x.t).join(", ")||"нет")+".";
     const prompt=encodeURIComponent("Ты Ascent AI Coach. Отвечай коротко на русском (2-4 предложения). "+ctx+" Вопрос: "+txt);
-    const r=await fetch("https://text.pollinations.ai/"+prompt+"?model=mistral");
+    const r=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai-fast");
     const ans=await r.text();
     st.chat[st.chat.length-1].t=ans.trim()||"Попробуй переформулировать вопрос.";
   }catch(e){st.chat[st.chat.length-1].t="Ошибка связи: "+e.message;}

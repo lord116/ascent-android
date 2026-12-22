@@ -25,7 +25,7 @@ def ask_coach(state, messages: list) -> str:
     for m in messages[-8:]:
         role = "user" if m.role == "user" else "assistant"
         payload_msgs.append({"role": role, "content": m.text})
-    body = json.dumps({"model": "mistral", "messages": payload_msgs}).encode("utf-8")
+    body = json.dumps({"model": "openai-fast", "messages": payload_msgs}).encode("utf-8")
     req = urllib.request.Request(
         API_URL,
         data=body,
