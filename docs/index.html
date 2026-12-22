@@ -44,7 +44,7 @@ input,textarea,select{width:100%;background:#0E1310;border:1px solid var(--borde
   <button onclick="go(1)">Задачи</button>
   <button onclick="go(2)">Аналитика</button>
   <button onclick="go(3)">Заметки</button>
-  <button onclick="go(4)">AI Coach</button>
+  
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div><script>
 const KEY="ascent_ios_v1";
@@ -87,7 +87,7 @@ function render(){
       <div class="card"><div class="row"><h2 style="flex:1">Привычки</h2><button class="btn-ghost" onclick="dlgHabit()">+ Привычка</button></div>
         ${st.habits.length?st.habits.map((h,hi)=>`<div class="item"><input type="checkbox" ${h.d?"checked":""} onchange="st.habits[${hi}].d=this.checked;st.habits[${hi}].s=Math.max(0,st.habits[${hi}].s+(this.checked?1:-1));mark();save();render()"><span style="flex:1">${h.t} (${h.s} дн.)</span><button class="btn-ghost" onclick="st.habits.splice(${hi},1);save();render()">✕</button></div>`).join(""):"<p>Привычек пока нет.</p>"}
       </div>
-      <div class="card ridge" onclick="go(4)"><div class="eyebrow">ASCENT AI COACH</div><p style="color:#E4EDE7">Твой следующий шаг начинается здесь →</p></div>`;
+      `;
   }else if(tab===1){
     const shown=st.tasks.filter(t=>tf===0||(tf===1&&t.day!=="tomorrow")||(tf===2&&t.d));
     el.innerHTML=`

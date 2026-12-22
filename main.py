@@ -5,7 +5,6 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 import flet as ft
-from ai_service import ask_coach
 
 SAVE_PATH = Path.home() / "ascent_android_v2.json"
 BG, CARD, BORDER, MINT, MUTED = "#0D120F", "#151C18", "#233029", "#6FD19A", "#93A69A"
@@ -194,7 +193,7 @@ def main(page: ft.Page):
             body.controls.append(ft.Row([
                 ft.Icon(ft.Icons.TERRAIN, color=MINT, size=26),
                 ft.Text("ASCENT", size=19, weight=ft.FontWeight.BOLD, expand=True),
-                ft.IconButton(ft.Icons.AUTO_AWESOME, icon_color=MINT, on_click=lambda _: switch_tab(4)),
+                
                 ft.IconButton(ft.Icons.NOTIFICATIONS_OUTLINED, icon_color=MINT if pending else "#E4EDE7", on_click=open_notifs),
                 ft.IconButton(ft.Icons.PERSON_OUTLINE, icon_color="#E4EDE7", on_click=open_profile),
             ]))
@@ -248,11 +247,7 @@ def main(page: ft.Page):
                 ]))
             body.controls.append(card(ft.Column(h_items, spacing=4)))
 
-            body.controls.append(ft.GestureDetector(on_tap=lambda _: switch_tab(4), content=card(ft.Row([
-                ft.Icon(ft.Icons.AUTO_AWESOME, color=MINT, size=26),
-                ft.Column([ft.Text("ASCENT AI COACH", size=11, color=MINT, weight=ft.FontWeight.BOLD), ft.Text("Твой следующий шаг начинается здесь", size=13, color="#DCE6DF")], spacing=2, expand=True),
-                ft.Icon(ft.Icons.CHEVRON_RIGHT, color=MINT),
-            ]), pad=16, img="ridge.jpg")))
+
         elif tab_idx == 1:
             done_c = sum(t.done for t in tt)
             body.controls.append(ft.Row([ft.Text("Задачи", size=24, weight=ft.FontWeight.BOLD, expand=True), ft.Button("+ Задача", bgcolor=MINT, color="#0D120F", on_click=open_task_dlg)]))
@@ -404,7 +399,7 @@ def main(page: ft.Page):
         ft.NavigationBarDestination(icon=ft.Icons.CHECK_CIRCLE_OUTLINE, selected_icon=ft.Icons.CHECK_CIRCLE, label="Задачи"),
         ft.NavigationBarDestination(icon=ft.Icons.BAR_CHART, label="Аналитика"),
         ft.NavigationBarDestination(icon=ft.Icons.NOTE_ALT_OUTLINED, selected_icon=ft.Icons.NOTE_ALT, label="Заметки"),
-        ft.NavigationBarDestination(icon=ft.Icons.AUTO_AWESOME, label="Coach"),
+        
     ])
     page.add(ft.Container(padding=16, expand=True, content=body))
     render()
