@@ -2,7 +2,7 @@ from __future__ import annotations
 import json
 import urllib.request
 
-API_URL = "https://pollinations.ai"
+API_URL = "https://pollinations.ai/openai"
 
 SYSTEM_PROMPT = (
     "Ты Ascent AI Coach — персональный наставник по продуктивности, целям и привычкам. "
