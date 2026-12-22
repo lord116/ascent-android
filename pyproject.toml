@@ -1,0 +1,9 @@
+[project]
+name = "ascent"
+version = "1.0.0"
+description = "Ascent Productivity & AI Coach"
+requires-python = ">=3.11"
+dependencies = ["flet==1.1.4"]
+
+[tool.flet.app]
+path = "."
